@@ -3,8 +3,9 @@
 #include <QGuiApplication>
 #include <QScreen>
 
-#include <QDBusInterface>
-#include <QDBusReply>
+#include <QDBusConnection>
+#include <QDBusMessage>
+#include <QDBusMetaType>
 #include <QDBusVariant>
 
 namespace {
@@ -108,16 +109,27 @@ QRect currentDockGeometry()
         {"top.gxde.daemon.dock", "/top/gxde/daemon/dock", "top.gxde.daemon.dock"},
     };
 
-    for (const auto &c : candidates) {
-        QDBusInterface dock(c.service, c.path, "org.freedesktop.DBus.Properties",
-                            QDBusConnection::sessionBus());
-        if (!dock.isValid())
-            continue;
+    constexpr int GetTimeoutMs = 300;
+    QDBusConnection bus = QDBusConnection::sessionBus();
 
+    for (const auto &c : candidates) {
         for (const char *prop : {"geometry", "FrontendWindowRect"}) {
-            QDBusReply<QDBusVariant> reply = dock.call("Get", c.interface, prop);
-            if (reply.isValid())
-                return qdbus_cast<QRect>(reply.value().variant());
+            QDBusMessage msg = QDBusMessage::createMethodCall(
+                c.service, c.path, QStringLiteral("org.freedesktop.DBus.Properties"),
+                QStringLiteral("Get"));
+            msg << QString::fromLatin1(c.interface) << QString::fromLatin1(prop);
+
+            const QDBusMessage reply = bus.call(msg, QDBus::Block, GetTimeoutMs);
+            if (reply.type() == QDBusMessage::ErrorMessage) {
+                if (reply.errorName() != QLatin1String("org.freedesktop.DBus.Error.InvalidArgs") &&
+                    reply.errorName() != QLatin1String("org.freedesktop.DBus.Error.UnknownProperty"))
+                    break;
+                continue;
+            }
+
+            if (reply.type() == QDBusMessage::ReplyMessage && !reply.arguments().isEmpty())
+                return qdbus_cast<QRect>(
+                    reply.arguments().first().value<QDBusVariant>().variant());
         }
     }
 
