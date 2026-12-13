@@ -89,6 +89,21 @@ const QCollator &appNameCollator()
     return collator;
 }
 
+// 缓存里可能残留同一应用的重复条目（重装/升级时后端会多次发出 created 信号），
+// 加载时按 desktop 路径去重，避免启动器出现多个相同图标。
+void removeDuplicateAppInfo(ItemInfoList &list)
+{
+    QSet<QString> seen;
+    for (auto it = list.begin(); it != list.end();) {
+        if (seen.contains(it->m_desktop))
+            it = list.erase(it);
+        else {
+            seen.insert(it->m_desktop);
+            ++it;
+        }
+    }
+}
+
 } // namespace
 
 QPointer<AppsManager> AppsManager::INSTANCE = nullptr;
@@ -803,6 +818,7 @@ void AppsManager::refreshCategoryInfoList()
     QByteArray readBuf = APP_USED_SORTED_LIST.value("list").toByteArray();
     QDataStream in(&readBuf, QIODevice::ReadOnly);
     in >> m_usedSortedList;
+    removeDuplicateAppInfo(m_usedSortedList);
 
     const ItemInfoList &datas = reply.value();
     m_allAppInfoList.clear();
@@ -824,6 +840,7 @@ void AppsManager::refreshUsedInfoList()
         QByteArray readBuffer = APP_USED_SORTED_LIST.value("list").toByteArray();
         QDataStream in(&readBuffer, QIODevice::ReadOnly);
         in >> m_usedSortedList;
+        removeDuplicateAppInfo(m_usedSortedList);
 
         // if data cache file is empty.
         if (m_usedSortedList.isEmpty()) {
@@ -864,6 +881,7 @@ void AppsManager::refreshUserInfoList()
         QByteArray readBuffer = APP_USER_SORTED_LIST.value("list").toByteArray();
         QDataStream in(&readBuffer, QIODevice::ReadOnly);
         in >> m_userSortedList;
+        removeDuplicateAppInfo(m_userSortedList);
 
         // if data cache file is empty.
         if (m_userSortedList.isEmpty()) {
@@ -1121,14 +1139,17 @@ void AppsManager::handleItemChanged(const QString &operation, const ItemInfo &ap
     if (operation == "created") {
         ItemInfo info = appInfo;
 
-        m_allAppInfoList.append(info);
-        m_usedSortedList.append(info);
-        m_userSortedList.append(info);
+        if (!m_allAppInfoList.contains(info))
+            m_allAppInfoList.append(info);
+        if (!m_usedSortedList.contains(info))
+            m_usedSortedList.append(info);
+        if (!m_userSortedList.contains(info))
+            m_userSortedList.append(info);
     } else if (operation == "deleted") {
 
-        m_allAppInfoList.removeOne(appInfo);
-        m_usedSortedList.removeOne(appInfo);
-        m_userSortedList.removeOne(appInfo);
+        m_allAppInfoList.removeAll(appInfo);
+        m_usedSortedList.removeAll(appInfo);
+        m_userSortedList.removeAll(appInfo);
     } else if (operation == "updated") {
 
         Q_ASSERT(m_allAppInfoList.contains(appInfo));
