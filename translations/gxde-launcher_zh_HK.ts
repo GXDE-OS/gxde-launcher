@@ -4,62 +4,62 @@
 <context>
     <name>AppsManager</name>
     <message>
-        <location filename="../src/model/appsmanager.cpp" line="1010"/>
+        <location filename="../src/model/appsmanager.cpp" line="1130"/>
         <source>No search results</source>
         <translation>無搜索結果</translation>
     </message>
     <message>
-        <location filename="../src/model/appsmanager.cpp" line="162"/>
+        <location filename="../src/model/appsmanager.cpp" line="215"/>
         <source>Internet</source>
         <translation>網際網路</translation>
     </message>
     <message>
-        <location filename="../src/model/appsmanager.cpp" line="163"/>
+        <location filename="../src/model/appsmanager.cpp" line="216"/>
         <source>Chat</source>
         <translation>聊天</translation>
     </message>
     <message>
-        <location filename="../src/model/appsmanager.cpp" line="164"/>
+        <location filename="../src/model/appsmanager.cpp" line="217"/>
         <source>Music</source>
         <translation>音樂</translation>
     </message>
     <message>
-        <location filename="../src/model/appsmanager.cpp" line="165"/>
+        <location filename="../src/model/appsmanager.cpp" line="218"/>
         <source>Video</source>
         <translation>影片</translation>
     </message>
     <message>
-        <location filename="../src/model/appsmanager.cpp" line="166"/>
+        <location filename="../src/model/appsmanager.cpp" line="219"/>
         <source>Graphics</source>
         <translation>美工繪圖</translation>
     </message>
     <message>
-        <location filename="../src/model/appsmanager.cpp" line="168"/>
+        <location filename="../src/model/appsmanager.cpp" line="221"/>
         <source>Office</source>
         <translation>文書處理</translation>
     </message>
     <message>
-        <location filename="../src/model/appsmanager.cpp" line="169"/>
+        <location filename="../src/model/appsmanager.cpp" line="222"/>
         <source>Reading</source>
         <translation>書籍</translation>
     </message>
     <message>
-        <location filename="../src/model/appsmanager.cpp" line="170"/>
+        <location filename="../src/model/appsmanager.cpp" line="223"/>
         <source>Development</source>
         <translation>程式開發</translation>
     </message>
     <message>
-        <location filename="../src/model/appsmanager.cpp" line="171"/>
+        <location filename="../src/model/appsmanager.cpp" line="224"/>
         <source>System</source>
         <translation>系統</translation>
     </message>
     <message>
-        <location filename="../src/model/appsmanager.cpp" line="167"/>
+        <location filename="../src/model/appsmanager.cpp" line="220"/>
         <source>Games</source>
         <translation>游戲娛樂</translation>
     </message>
     <message>
-        <location filename="../src/model/appsmanager.cpp" line="172"/>
+        <location filename="../src/model/appsmanager.cpp" line="225"/>
         <source>Other</source>
         <translation>其它</translation>
     </message>
@@ -75,7 +75,7 @@
         <translation type="vanished">確定</translation>
     </message>
     <message>
-        <location filename="../src/fullscreenframe.cpp" line="571"/>
+        <location filename="../src/fullscreenframe.cpp" line="592"/>
         <source>GXDE Launcher</source>
         <translation>GXDE 啟動器</translation>
     </message>
@@ -98,7 +98,7 @@
         <translation>解除安裝</translation>
     </message>
     <message>
-        <location filename="../src/worker/menuworker.cpp" line="149"/>
+        <location filename="../src/worker/menuworker.cpp" line="159"/>
         <source>Disable display scaling</source>
         <translation>禁用顯示縮放</translation>
     </message>
@@ -133,50 +133,60 @@
         <translation>開機自啟動</translation>
     </message>
     <message>
-        <location filename="../src/worker/menuworker.cpp" line="139"/>
+        <location filename="../src/worker/menuworker.cpp" line="138"/>
+        <source>Application Compatibility Mode</source>
+        <translation>應用相容模式</translation>
+    </message>
+    <message>
+        <location filename="../src/worker/menuworker.cpp" line="149"/>
         <source>Use a proxy</source>
         <translation>使用代理</translation>
     </message>
     <message>
-        <location filename="../src/worker/menuworker.cpp" line="488"/>
+        <location filename="../src/worker/menuworker.cpp" line="493"/>
         <source>Force launch in Wayland mode</source>
         <translation>強制以 Wayland 模式啟動</translation>
     </message>
     <message>
-        <location filename="../src/worker/menuworker.cpp" line="489"/>
+        <location filename="../src/worker/menuworker.cpp" line="494"/>
         <source>Force launch in X11 mode</source>
         <translation>強制以傳統 X11 模式啟動</translation>
     </message>
     <message>
-        <location filename="../src/worker/menuworker.cpp" line="512"/>
-        <location filename="../src/worker/menuworker.cpp" line="516"/>
+        <location filename="../src/worker/menuworker.cpp" line="518"/>
+        <location filename="../src/worker/menuworker.cpp" line="522"/>
         <source>Unset preference</source>
         <translation>取消設定</translation>
     </message>
     <message>
-        <location filename="../src/worker/menuworker.cpp" line="538"/>
+        <location filename="../src/worker/menuworker.cpp" line="544"/>
         <source>Set QT_QPA_PLATFORM</source>
         <translation>設定 QT_QPA_PLATFORM</translation>
     </message>
     <message>
-        <location filename="../src/worker/menuworker.cpp" line="539"/>
-        <location filename="../src/worker/menuworker.cpp" line="544"/>
+        <location filename="../src/worker/menuworker.cpp" line="545"/>
+        <location filename="../src/worker/menuworker.cpp" line="551"/>
         <source>Set GDK_BACKEND</source>
         <translation>設定 GDK_BACKEND</translation>
     </message>
     <message>
-        <location filename="../src/worker/menuworker.cpp" line="540"/>
-        <location filename="../src/worker/menuworker.cpp" line="545"/>
+        <location filename="../src/worker/menuworker.cpp" line="546"/>
+        <location filename="../src/worker/menuworker.cpp" line="552"/>
         <source>Set Electron Ozone platform</source>
         <translation>設定 Electron Ozone 平台</translation>
     </message>
     <message>
-        <location filename="../src/worker/menuworker.cpp" line="542"/>
+        <location filename="../src/worker/menuworker.cpp" line="548"/>
+        <source>Set XDG_SESSION_TYPE (x11)</source>
+        <translation>設定 XDG_SESSION_TYPE (x11)</translation>
+    </message>
+    <message>
+        <location filename="../src/worker/menuworker.cpp" line="549"/>
         <source>Set QT_QPA_PLATFORM (XCB)</source>
         <translation>設定 QT_QPA_PLATFORM (XCB)</translation>
     </message>
     <message>
-        <location filename="../src/worker/menuworker.cpp" line="543"/>
+        <location filename="../src/worker/menuworker.cpp" line="550"/>
         <source>Set QT_QPA_PLATFORM (D-XCB)</source>
         <translation>設定 QT_QPA_PLATFORM (D-XCB)</translation>
     </message>
@@ -188,7 +198,7 @@
     <message>
         <location filename="../src/worker/menuworker.cpp" line="123"/>
         <source>Mark Launched</source>
-        <translation type="unfinished"></translation>
+        <translation>標記為已啟動</translation>
     </message>
 </context>
 <context>
@@ -199,79 +209,79 @@
         <translation>所有程式</translation>
     </message>
     <message>
-        <location filename="../src/fullscreenframe.cpp" line="120"/>
-        <location filename="../src/fullscreenframe.cpp" line="121"/>
-        <location filename="../src/widgets/categorybutton.cpp" line="135"/>
+        <location filename="../src/fullscreenframe.cpp" line="124"/>
+        <location filename="../src/fullscreenframe.cpp" line="125"/>
+        <location filename="../src/widgets/categorybutton.cpp" line="137"/>
         <location filename="../src/widgets/minicategorywidget.cpp" line="47"/>
         <source>Internet</source>
         <translation>網際網路</translation>
     </message>
     <message>
-        <location filename="../src/fullscreenframe.cpp" line="122"/>
-        <location filename="../src/widgets/categorybutton.cpp" line="138"/>
+        <location filename="../src/fullscreenframe.cpp" line="126"/>
+        <location filename="../src/widgets/categorybutton.cpp" line="140"/>
         <location filename="../src/widgets/minicategorywidget.cpp" line="48"/>
         <source>Chat</source>
         <translation>聊天</translation>
     </message>
     <message>
-        <location filename="../src/fullscreenframe.cpp" line="123"/>
-        <location filename="../src/widgets/categorybutton.cpp" line="141"/>
+        <location filename="../src/fullscreenframe.cpp" line="127"/>
+        <location filename="../src/widgets/categorybutton.cpp" line="143"/>
         <location filename="../src/widgets/minicategorywidget.cpp" line="49"/>
         <source>Music</source>
         <translation>音樂</translation>
     </message>
     <message>
-        <location filename="../src/fullscreenframe.cpp" line="124"/>
-        <location filename="../src/widgets/categorybutton.cpp" line="144"/>
+        <location filename="../src/fullscreenframe.cpp" line="128"/>
+        <location filename="../src/widgets/categorybutton.cpp" line="146"/>
         <location filename="../src/widgets/minicategorywidget.cpp" line="50"/>
         <source>Video</source>
         <translation>影片</translation>
     </message>
     <message>
-        <location filename="../src/fullscreenframe.cpp" line="125"/>
-        <location filename="../src/widgets/categorybutton.cpp" line="147"/>
+        <location filename="../src/fullscreenframe.cpp" line="129"/>
+        <location filename="../src/widgets/categorybutton.cpp" line="149"/>
         <location filename="../src/widgets/minicategorywidget.cpp" line="51"/>
         <source>Graphics</source>
         <translation>美工繪圖</translation>
     </message>
     <message>
-        <location filename="../src/fullscreenframe.cpp" line="126"/>
-        <location filename="../src/widgets/categorybutton.cpp" line="150"/>
+        <location filename="../src/fullscreenframe.cpp" line="130"/>
+        <location filename="../src/widgets/categorybutton.cpp" line="152"/>
         <location filename="../src/widgets/minicategorywidget.cpp" line="52"/>
         <source>Game</source>
         <translation>遊戲</translation>
     </message>
     <message>
-        <location filename="../src/fullscreenframe.cpp" line="127"/>
-        <location filename="../src/widgets/categorybutton.cpp" line="153"/>
+        <location filename="../src/fullscreenframe.cpp" line="131"/>
+        <location filename="../src/widgets/categorybutton.cpp" line="155"/>
         <location filename="../src/widgets/minicategorywidget.cpp" line="53"/>
         <source>Office</source>
         <translation>文書處理</translation>
     </message>
     <message>
-        <location filename="../src/fullscreenframe.cpp" line="128"/>
-        <location filename="../src/widgets/categorybutton.cpp" line="156"/>
+        <location filename="../src/fullscreenframe.cpp" line="132"/>
+        <location filename="../src/widgets/categorybutton.cpp" line="158"/>
         <location filename="../src/widgets/minicategorywidget.cpp" line="54"/>
         <source>Reading</source>
         <translation>書籍</translation>
     </message>
     <message>
-        <location filename="../src/fullscreenframe.cpp" line="129"/>
-        <location filename="../src/widgets/categorybutton.cpp" line="159"/>
+        <location filename="../src/fullscreenframe.cpp" line="133"/>
+        <location filename="../src/widgets/categorybutton.cpp" line="161"/>
         <location filename="../src/widgets/minicategorywidget.cpp" line="55"/>
         <source>Development</source>
         <translation>程式開發</translation>
     </message>
     <message>
-        <location filename="../src/fullscreenframe.cpp" line="130"/>
-        <location filename="../src/widgets/categorybutton.cpp" line="162"/>
+        <location filename="../src/fullscreenframe.cpp" line="134"/>
+        <location filename="../src/widgets/categorybutton.cpp" line="164"/>
         <location filename="../src/widgets/minicategorywidget.cpp" line="56"/>
         <source>System</source>
         <translation>系統</translation>
     </message>
     <message>
-        <location filename="../src/fullscreenframe.cpp" line="131"/>
-        <location filename="../src/widgets/categorybutton.cpp" line="166"/>
+        <location filename="../src/fullscreenframe.cpp" line="135"/>
+        <location filename="../src/widgets/categorybutton.cpp" line="168"/>
         <location filename="../src/widgets/minicategorywidget.cpp" line="57"/>
         <source>Others</source>
         <translation>其他</translation>
