@@ -101,6 +101,15 @@ int AppGridView::indexYOffset(const QModelIndex &index) const
     return indexRect(index).y();
 }
 
+void AppGridView::showContextMenuForIndex(const QModelIndex &index)
+{
+    if (!index.isValid())
+        return;
+
+    const QPoint pos = visualRect(index).center();
+    emit popupMenuRequested(viewport()->mapToGlobal(pos), viewport()->mapTo(window(), pos), index);
+}
+
 void AppGridView::setContainerBox(const QWidget *container)
 {
     m_containerBox = container;

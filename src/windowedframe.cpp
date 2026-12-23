@@ -312,6 +312,9 @@ void WindowedFrame::showLauncher()
     if (visible() || m_delayHideTimer->isActive())
         return;
 
+    // 上次启动应用记录的使用次数/排序在启动器隐藏后再生效
+    m_appsManager->applyPendingUserInfoRefresh();
+
     m_searchWidget->clear();
     qApp->processEvents();
 
@@ -553,6 +556,19 @@ void WindowedFrame::launchCurrentApp()
     hideLauncher();
 }
 
+void WindowedFrame::showContextMenu()
+{
+    const QModelIndex currentIndex = m_appsView->currentIndex();
+    if (!currentIndex.isValid() || currentIndex.model() != m_appsView->model())
+        return;
+
+    const auto *model = qobject_cast<const AppsListModel *>(m_appsView->model());
+    if (!model || model->category() == AppsListModel::Category)
+        return;
+
+    m_appsView->showContextMenuForIndex(currentIndex);
+}
+
 void WindowedFrame::uninstallApp(const QString &appKey)
 {
     uninstallApp(m_appsModel->indexAt(appKey));
@@ -695,6 +711,8 @@ void WindowedFrame::showEvent(QShowEvent *e)
 void WindowedFrame::hideEvent(QHideEvent *e)
 {
     QWidget::hideEvent(e);
+
+    m_appsManager->applyPendingUserInfoRefresh();
 
     QTimer::singleShot(1, this, [=] { emit visibleChanged(false); });
 }

@@ -460,7 +460,8 @@ void AppsManager::recordLaunch(const QString &appKey)
         }
     }
 
-    refreshUserInfoList();
+    // 启动应用时先记录使用次数，等启动器隐藏后再排序刷新视图
+    refreshUserInfoList(true);
 }
 
 namespace {
@@ -874,7 +875,41 @@ void AppsManager::refreshUsedInfoList()
     saveUsedSortedList();
 }
 
-void AppsManager::refreshUserInfoList()
+void AppsManager::sortUserInfoList()
+{
+    const qint64 currentTime = QDateTime::currentMSecsSinceEpoch() / 1000;
+    // If the first run time is less than the current time, I am not sure can maintain the correct results.
+    std::stable_sort(m_userSortedList.begin(), m_userSortedList.end(), [=] (const ItemInfo &a, const ItemInfo &b) {
+        const auto AFirstRunTime = a.m_firstRunTime;
+        const auto BFirstRunTime = b.m_firstRunTime;
+
+        // If it's past time, will be sorted by open count
+        if (AFirstRunTime > currentTime || BFirstRunTime > currentTime) {
+            return a.m_openCount > b.m_openCount;
+        }
+
+        int hours_diff_a = (currentTime - AFirstRunTime) / USER_SORT_UNIT_TIME + 1;
+        int hours_diff_b = (currentTime - BFirstRunTime) / USER_SORT_UNIT_TIME + 1;
+
+        // Average number of starts
+        return (static_cast<double>(a.m_openCount) / hours_diff_a) > (static_cast<double>(b.m_openCount) / hours_diff_b);
+    });
+}
+
+bool AppsManager::updateLaunchedApps()
+{
+    // 记录打开过的应用，供全屏图标分组排序使用
+    const QSet<QString> previousLaunchedApps = m_launchedApps;
+    m_launchedApps.clear();
+    for (const ItemInfo &info : m_userSortedList) {
+        if (info.m_openCount > 0 || info.m_firstRunTime > 0)
+            m_launchedApps.insert(info.m_key);
+    }
+
+    return previousLaunchedApps != m_launchedApps;
+}
+
+void AppsManager::refreshUserInfoList(bool deferVisualRefresh)
 {
     if (m_userSortedList.isEmpty()) {
         // first reads the config file.
@@ -918,38 +953,41 @@ void AppsManager::refreshUserInfoList()
         }
     }
 
-    const qint64 currentTime = QDateTime::currentMSecsSinceEpoch() / 1000;
-    // If the first run time is less than the current time, I am not sure can maintain the correct results.
-    std::stable_sort(m_userSortedList.begin(), m_userSortedList.end(), [=] (const ItemInfo &a, const ItemInfo &b) {
-        const auto AFirstRunTime = a.m_firstRunTime;
-        const auto BFirstRunTime = b.m_firstRunTime;
-
-        // If it's past time, will be sorted by open count
-        if (AFirstRunTime > currentTime || BFirstRunTime > currentTime) {
-            return a.m_openCount > b.m_openCount;
-        }
-
-        int hours_diff_a = (currentTime - AFirstRunTime) / USER_SORT_UNIT_TIME + 1;
-        int hours_diff_b = (currentTime - BFirstRunTime) / USER_SORT_UNIT_TIME + 1;
-
-        // Average number of starts
-        return (static_cast<double>(a.m_openCount) / hours_diff_a) > (static_cast<double>(b.m_openCount) / hours_diff_b);
-    });
-
-    // 记录打开过的应用，供全屏图标分组排序使用
-    const QSet<QString> previousLaunchedApps = m_launchedApps;
-    m_launchedApps.clear();
-    for (const ItemInfo &info : m_userSortedList) {
-        if (info.m_openCount > 0 || info.m_firstRunTime > 0)
-            m_launchedApps.insert(info.m_key);
+    if (deferVisualRefresh) {
+        // 只更新使用次数，等启动器隐藏后再排序并通知视图刷新
+        saveUserSortedList();
+        m_pendingUserInfoRefresh = true;
+        return;
     }
 
+    sortUserInfoList();
+    const bool launchedAppsChanged = updateLaunchedApps();
     saveUserSortedList();
+    m_pendingUserInfoRefresh = false;
 
     // 打开状态变化后重新分组排序，并刷新全屏「所有应用」与各分类视图
-    if (previousLaunchedApps != m_launchedApps) {
+    if (launchedAppsChanged) {
         generateCategoryMap();
         emit dataChanged(AppsListModel::All);
+    }
+}
+
+void AppsManager::applyPendingUserInfoRefresh()
+{
+    if (!m_pendingUserInfoRefresh)
+        return;
+
+    m_pendingUserInfoRefresh = false;
+    sortUserInfoList();
+    const bool launchedAppsChanged = updateLaunchedApps();
+    saveUserSortedList();
+
+    if (launchedAppsChanged) {
+        generateCategoryMap();
+        emit dataChanged(AppsListModel::All);
+    } else {
+        // 窗口模式按使用频率排序，打开次数变化也会影响顺序
+        emit dataChanged(AppsListModel::Custom);
     }
 }
 

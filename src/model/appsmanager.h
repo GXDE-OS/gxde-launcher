@@ -70,6 +70,7 @@ public:
     bool isHaveNewInstall() const { return !m_newInstalledAppsList.isEmpty(); }
     bool isVaild();
     void refreshAllList();
+    void applyPendingUserInfoRefresh();
     const QPixmap getThemeIcon(const ItemInfo &itemInfo, const int size);
 
     // 每应用「强制显示后端」开关。数值需与 MenuWorker::MenuAction 中对应的
@@ -129,7 +130,9 @@ private:
     void sortByLaunchStateAndName(ItemInfoList &processList);
     void refreshCategoryInfoList();
     void refreshUsedInfoList();
-    void refreshUserInfoList();
+    void refreshUserInfoList(bool deferVisualRefresh = false);
+    void sortUserInfoList();
+    bool updateLaunchedApps();
     void updateUsedListInfo();
     void generateCategoryMap();
     void refreshAppAutoStartCache(const QString &type = QString(), const QString &desktpFilePath = QString());
@@ -163,6 +166,8 @@ private:
     bool m_customOrder = false;
     // 打开过的应用（来自持久化使用记录），用于全屏图标分组排序
     QSet<QString> m_launchedApps;
+    // 启动应用时先记录使用次数，等启动器隐藏后再调整图标顺序，避免退场前突然重排
+    bool m_pendingUserInfoRefresh = false;
     ItemInfoList m_userSortedList; // Mini
     ItemInfoList m_appSearchResultList;
     ItemInfoList m_stashList;

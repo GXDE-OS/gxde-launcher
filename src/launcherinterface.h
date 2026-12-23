@@ -38,6 +38,7 @@ public:
     virtual bool visible() = 0;
 
     virtual void launchCurrentApp() = 0;
+    virtual void showContextMenu() = 0;
     virtual void appendToSearchEdit(const char ch) = 0;
     virtual void moveCurrentSelectApp(const int key) = 0;
     virtual void regionMonitorPoint(const QPoint &point) = 0;

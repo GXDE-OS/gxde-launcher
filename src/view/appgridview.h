@@ -44,6 +44,7 @@ public:
     int indexYOffset(const QModelIndex &index) const;
     void setContainerBox(const QWidget *container);
     void updateItemHiDPIFixHook(const QModelIndex &index);
+    void showContextMenuForIndex(const QModelIndex &index);
 
 signals:
     void popupMenuRequested(const QPoint &globalPos, const QPoint &surfacePos,

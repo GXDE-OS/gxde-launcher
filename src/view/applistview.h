@@ -48,6 +48,7 @@ public:
     using QListView::indexAt;
     const QModelIndex indexAt(const int index) const;
     void stopScrolling();
+    void showContextMenuForIndex(const QModelIndex &index);
 
 signals:
     void popupMenuRequested(const QPoint &globalPos, const QPoint &surfacePos,

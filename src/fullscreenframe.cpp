@@ -308,6 +308,8 @@ void FullScreenFrame::hideEvent(QHideEvent *e)
 {
     BoxFrame::hideEvent(e);
 
+    m_appsManager->applyPendingUserInfoRefresh();
+
     // 窗口已经隐藏，恢复背景供下次显示
     m_backgroundFade->stop();
     setBackgroundFade(1);
@@ -889,7 +891,11 @@ void FullScreenFrame::initConnection()
 
 void FullScreenFrame::showLauncher()
 {
+    const bool wasVisible = isVisible();
     cancelLeaveAnimation();
+
+    if (!wasVisible)
+        m_appsManager->applyPendingUserInfoRefresh();
 
     updateGeometry();
     updateAppViewSizes();
@@ -1208,6 +1214,25 @@ void FullScreenFrame::launchCurrentApp()
     }
 
     hideLauncher();
+}
+
+void FullScreenFrame::showContextMenu()
+{
+    const QModelIndex currentIndex = m_appItemDelegate->currentIndex();
+    if (!currentIndex.isValid())
+        return;
+
+    const QList<AppGridView *> views {
+        m_allAppsView, m_internetView, m_chatView, m_musicView,
+        m_videoView, m_graphicsView, m_gameView, m_officeView,
+        m_readingView, m_developmentView, m_systemView, m_othersView
+    };
+    for (AppGridView *view : views) {
+        if (view->isVisible() && view->model() == currentIndex.model()) {
+            view->showContextMenuForIndex(currentIndex);
+            return;
+        }
+    }
 }
 
 bool FullScreenFrame::windowDeactiveEvent()

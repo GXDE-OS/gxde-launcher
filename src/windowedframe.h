@@ -97,6 +97,7 @@ private:
     void moveCurrentSelectApp(const int key) Q_DECL_OVERRIDE;
     void appendToSearchEdit(const char ch) Q_DECL_OVERRIDE;
     void launchCurrentApp() Q_DECL_OVERRIDE;
+    void showContextMenu() Q_DECL_OVERRIDE;
 
     void uninstallApp(const QString &appKey) Q_DECL_OVERRIDE;
     void uninstallApp(const QModelIndex &context);
