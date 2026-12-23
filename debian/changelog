@@ -1,3 +1,11 @@
+gxde-launcher (6.0.31) UNRELEASED; urgency=medium
+
+  [ shenmo ]
+  * fix: 支持使用键盘菜单键为当前高亮应用打开右键菜单
+  * fix: 启动应用后延后列表重排，避免退场前出现顺序变化动画
+
+ -- shenmo <shenmo@spark-app.store>  Wed, 23 Dec 2026 23:17:40 +0800
+
 gxde-launcher (6.0.30) UNRELEASED; urgency=medium
 
   [ shenmo ]
