@@ -1117,7 +1117,7 @@ void AppsManager::onSearchTimeOut()
 }
 
 void AppsManager::refreshNotFoundIcon() {
-    if (m_notExistIconMap.isEmpty())
+    if (m_notExistIconMap.empty())
         return m_iconRefreshTimer->stop();
 
     refreshIconLoaderCache();
