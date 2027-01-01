@@ -59,6 +59,13 @@ DWIDGET_USE_NAMESPACE
 
 namespace {
 
+// QIconLoader 在进程全局的 themeList 中缓存图标主题（含 icon-theme.cache）的解析结果，
+// 仅仅新建 QIconEngine 不会让它重新读取。重新设置一次搜索路径可以清空 themeList。
+void refreshIconLoaderCache()
+{
+    QIcon::setThemeSearchPaths(QIcon::themeSearchPaths());
+}
+
 // 生成标题的 A-Z 排序键：汉字转无声调拼音，其它字符原样保留，
 // 这样中文与英文应用会混排在同一套字母顺序里。
 QString appNameSortKey(const QString &name)
@@ -1110,6 +1117,10 @@ void AppsManager::onSearchTimeOut()
 }
 
 void AppsManager::refreshNotFoundIcon() {
+    if (m_notExistIconMap.empty())
+        return m_iconRefreshTimer->stop();
+
+    refreshIconLoaderCache();
     QPlatformTheme * const platformTheme = QGuiApplicationPrivate::platformTheme();
     const qreal ratio = qApp->devicePixelRatio();
 
@@ -1151,6 +1162,7 @@ void AppsManager::refreshNotFoundIcon() {
 void AppsManager::onIconThemeChanged()
 {
     m_iconCache.clear();
+    refreshIconLoaderCache();
 
     emit dataChanged(AppsListModel::All);
 }
